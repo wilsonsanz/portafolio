@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wilson Sánchez — Software Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ===== CSS RESET & VARIABLES ===== */
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+      :root {
+        --bg:          #0f172a;
+        --bg-card:     rgba(148, 163, 184, 0.05);
+        --bg-card-hover: rgba(148, 163, 184, 0.1);
+        --accent:      #64ffda;
+        --accent-dim:  rgba(100, 255, 218, 0.1);
+        --text-primary:   #e2e8f0;
+        --text-secondary: #94a3b8;
+        --text-accent:    #64ffda;
+        --border:      rgba(148, 163, 184, 0.15);
+        --font:        'Inter', system-ui, sans-serif;
+        --sidebar-w:   340px;
+      }
+
+      html { scroll-behavior: smooth; }
+
+      body {
+        background-color: var(--bg);
+        color: var(--text-primary);
+        font-family: var(--font);
+        font-size: 16px;
+        line-height: 1.6;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* ===== SPOTLIGHT EFFECT ===== */
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background: radial-gradient(
+          600px circle at var(--mx, 50%) var(--my, 50%),
+          rgba(100, 255, 218, 0.04) 0%,
+          transparent 80%
+        );
+        transition: background 0.1s;
+      }
+
+      /* ===== LAYOUT ===== */
+      .layout {
+        display: flex;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 24px;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* ===== SIDEBAR ===== */
+      .sidebar {
+        width: var(--sidebar-w);
+        min-width: var(--sidebar-w);
+        padding: 96px 0;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        flex-shrink: 0;
+      }
+
+      .sidebar-top {}
+
+      .sidebar h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        margin-bottom: 12px;
+      }
+
+      .sidebar h1 a {
+        color: inherit;
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .sidebar h1 a:hover { color: var(--accent); }
+
+      .sidebar h2 {
+        font-size: 1.2rem;
+        font-weight: 500;
+        color: var(--text-primary);
+        margin-bottom: 16px;
+        letter-spacing: 0.01em;
+      }
+
+      .sidebar .tagline {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+        line-height: 1.7;
+        max-width: 260px;
+      }
+
+      /* NAV */
+      .sidebar-nav {
+        margin-top: 48px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .sidebar-nav a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 6px 0;
+        transition: color 0.2s;
+        position: relative;
+      }
+
+      .sidebar-nav a .nav-line {
+        display: block;
+        height: 1px;
+        width: 32px;
+        background: var(--text-secondary);
+        transition: width 0.3s ease, background 0.2s;
+      }
+
+      .sidebar-nav a:hover,
+      .sidebar-nav a.active {
+        color: var(--text-primary);
+      }
+
+      .sidebar-nav a:hover .nav-line,
+      .sidebar-nav a.active .nav-line {
+        width: 64px;
+        background: var(--text-primary);
+      }
+
+      .sidebar-nav a.active {
+        color: var(--accent);
+      }
+      .sidebar-nav a.active .nav-line {
+        background: var(--accent);
+      }
+
+      /* SOCIAL LINKS */
+      .social-links {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding-top: 12px;
+      }
+
+      .social-links a {
+        color: var(--text-secondary);
+        transition: color 0.2s, transform 0.2s;
+        display: flex;
+        align-items: center;
+      }
+
+      .social-links a:hover {
+        color: var(--accent);
+        transform: translateY(-2px);
+      }
+
+      .social-links svg {
+        width: 22px;
+        height: 22px;
+        fill: currentColor;
+      }
+
+      /* ===== MAIN CONTENT ===== */
+      .main {
+        flex: 1;
+        padding: 96px 0 96px 72px;
+        min-width: 0;
+      }
+
+      /* ===== SECTIONS ===== */
+      section {
+        margin-bottom: 96px;
+        scroll-margin-top: 80px;
+      }
+
+      .section-label {
+        display: none;
+      }
+
+      /* ===== ABOUT ===== */
+      .about-text p {
+        color: var(--text-secondary);
+        font-size: 1rem;
+        line-height: 1.85;
+        margin-bottom: 18px;
+      }
+
+      .about-text p:last-child { margin-bottom: 0; }
+
+      .about-text a {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 500;
+        border-bottom: 1px solid transparent;
+        transition: border-color 0.2s;
+      }
+      .about-text a:hover { border-bottom-color: var(--accent); }
+
+      .about-text strong { color: var(--text-primary); font-weight: 500; }
+
+      /* ===== EXPERIENCE ===== */
+      .experience-list {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .exp-card {
+        display: grid;
+        grid-template-columns: 128px 1fr;
+        gap: 0 20px;
+        padding: 20px;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+        cursor: default;
+      }
+
+      .exp-card:hover {
+        background: var(--bg-card-hover);
+        border-color: var(--border);
+        box-shadow: 0 4px 32px rgba(0,0,0,0.2);
+      }
+
+      .exp-date {
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+        padding-top: 4px;
+      }
+
+      .exp-content {}
+
+      .exp-title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 4px;
+        line-height: 1.4;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .exp-title a {
+        color: inherit;
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+
+      .exp-title a:hover { color: var(--accent); }
+
+      .exp-title .arrow {
+        font-size: 0.9em;
+        opacity: 0.7;
+        transition: transform 0.2s, opacity 0.2s;
+      }
+
+      .exp-card:hover .exp-title a { color: var(--accent); }
+      .exp-card:hover .arrow { transform: translate(2px, -2px); opacity: 1; }
+
+      .exp-company {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+        margin-bottom: 10px;
+      }
+
+      .exp-description {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+        line-height: 1.75;
+        margin-bottom: 14px;
+      }
+
+      .tech-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .tech-tag {
+        background: var(--accent-dim);
+        color: var(--accent);
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        padding: 4px 12px;
+        border-radius: 99px;
+      }
+
+      .resume-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 28px;
+        color: var(--text-primary);
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-decoration: none;
+        transition: color 0.2s, gap 0.2s;
+      }
+
+      .resume-link:hover {
+        color: var(--accent);
+        gap: 10px;
+      }
+
+      /* ===== PROJECTS ===== */
+      .projects-list {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .project-card {
+        display: grid;
+        grid-template-columns: 128px 1fr;
+        gap: 0 20px;
+        padding: 20px;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+        cursor: default;
+      }
+
+      .project-card:hover {
+        background: var(--bg-card-hover);
+        border-color: var(--border);
+        box-shadow: 0 4px 32px rgba(0,0,0,0.2);
+      }
+
+      .project-image {
+        width: 108px;
+        height: 68px;
+        object-fit: cover;
+        border-radius: 4px;
+        border: 1px solid var(--border);
+        margin-top: 4px;
+        flex-shrink: 0;
+        background: rgba(100,255,218,0.05);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      .project-image-placeholder {
+        width: 108px;
+        height: 68px;
+        border-radius: 4px;
+        border: 1px solid var(--border);
+        margin-top: 4px;
+        flex-shrink: 0;
+        background: rgba(100,255,218,0.05);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--accent);
+        font-size: 1.5rem;
+      }
+
+      .project-content {}
+
+      .project-title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 8px;
+        line-height: 1.4;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .project-title a {
+        color: inherit;
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+
+      .project-title a:hover { color: var(--accent); }
+
+      .project-card:hover .project-title a { color: var(--accent); }
+      .project-card:hover .arrow { transform: translate(2px, -2px); opacity: 1; }
+
+      .project-description {
+        font-size: 0.88rem;
+        color: var(--text-secondary);
+        line-height: 1.75;
+        margin-bottom: 14px;
+      }
+
+      /* ===== SECTION HEADER ===== */
+      .sticky-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        padding: 24px 0 16px;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        margin-bottom: 8px;
+      }
+
+      .sticky-header h2 {
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--text-primary);
+      }
+
+      /* ===== FOOTER ===== */
+      footer {
+        color: var(--text-secondary);
+        font-size: 0.8rem;
+        line-height: 1.75;
+        padding-top: 24px;
+        border-top: 1px solid var(--border);
+      }
+
+      footer a {
+        color: var(--text-primary);
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s;
+      }
+
+      footer a:hover { color: var(--accent); }
+
+      /* ===== SCROLLBAR ===== */
+      ::-webkit-scrollbar { width: 6px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.2); border-radius: 3px; }
+
+      /* ===== RESPONSIVE ===== */
+      @media (max-width: 1024px) {
+        .layout {
+          flex-direction: column;
+          padding: 0 32px;
+        }
+
+        .sidebar {
+          position: static;
+          height: auto;
+          width: 100%;
+          min-width: unset;
+          padding: 64px 0 48px;
+        }
+
+        .sidebar-nav { display: none; }
+
+        .main {
+          padding: 0 0 96px;
+        }
+
+        .sticky-header { display: block; }
+        .section-label { display: block; }
+
+        .exp-card,
+        .project-card {
+          grid-template-columns: 1fr;
+        }
+
+        .exp-date { margin-bottom: 8px; }
+        .project-image-placeholder { display: none; }
+      }
+
+      @media (max-width: 600px) {
+        .layout { padding: 0 20px; }
+        .sidebar h1 { font-size: 1.9rem; }
+        .sidebar h2 { font-size: 1rem; }
+      }
+
+      /* ===== FADE IN ANIMATION ===== */
+      @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+
+      .fade-in {
+        opacity: 0;
+        animation: fadeInUp 0.6s ease forwards;
+      }
+
+      .fade-in:nth-child(1) { animation-delay: 0.1s; }
+      .fade-in:nth-child(2) { animation-delay: 0.2s; }
+      .fade-in:nth-child(3) { animation-delay: 0.3s; }
+      .fade-in:nth-child(4) { animation-delay: 0.4s; }
+      .fade-in:nth-child(5) { animation-delay: 0.5s; }
+      .fade-in:nth-child(6) { animation-delay: 0.6s; }
+      .fade-in:nth-child(7) { animation-delay: 0.7s; }
+
+      /* ===== GALLERY BADGE & CARD ===== */
+      .project-card[data-gallery] { cursor: pointer; }
+
+      .gallery-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        margin-top: 12px;
+        padding: 4px 11px;
+        background: var(--accent-dim);
+        color: var(--accent);
+        border: 1px solid rgba(100, 255, 218, 0.2);
+        border-radius: 20px;
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        pointer-events: none;
+        transition: background 0.2s, border-color 0.2s;
+      }
+      .project-card[data-gallery]:hover .gallery-badge {
+        background: rgba(100, 255, 218, 0.15);
+        border-color: rgba(100, 255, 218, 0.45);
+      }
+
+      /* ===== LIGHTBOX ===== */
+      .lb-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 2000;
+        background: rgba(5, 11, 24, 0.97);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        display: flex;
+        flex-direction: column;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.25s ease, visibility 0.25s ease;
+      }
+      .lb-overlay.open { opacity: 1; visibility: visible; }
+
+      .lb-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 28px;
+        border-bottom: 1px solid var(--border);
+        flex-shrink: 0;
+        gap: 16px;
+      }
+      .lb-header-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+      .lb-title {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .lb-counter {
+        font-size: 0.73rem;
+        color: var(--text-secondary);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .lb-close {
+        width: 36px; height: 36px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--text-secondary);
+        cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+        transition: background 0.2s, color 0.2s, border-color 0.2s;
+        flex-shrink: 0;
+      }
+      .lb-close:hover { background: var(--bg-card-hover); color: var(--text-primary); border-color: var(--text-secondary); }
+
+      /* Grid view */
+      .lb-grid-view { flex: 1; overflow-y: auto; padding: 28px; }
+      .lb-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 12px;
+      }
+      .lb-thumb {
+        aspect-ratio: 16/10;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 2px solid var(--border);
+        cursor: pointer;
+        transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+        background: rgba(100,255,218,0.03);
+        position: relative;
+      }
+      .lb-thumb:hover { border-color: var(--accent); transform: scale(1.02); box-shadow: 0 8px 32px rgba(0,0,0,0.55); }
+      .lb-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .lb-thumb-num {
+        position: absolute; bottom: 6px; right: 8px;
+        font-size: 0.63rem; font-weight: 700;
+        color: rgba(255,255,255,0.85);
+        background: rgba(0,0,0,0.55);
+        padding: 2px 6px; border-radius: 4px;
+        letter-spacing: 0.04em;
+      }
+
+      /* Full viewer */
+      .lb-viewer {
+        display: none; flex: 1;
+        flex-direction: column; align-items: center; justify-content: center;
+        padding: 16px 24px; gap: 16px; overflow: hidden;
+      }
+      .lb-viewer.active { display: flex; }
+      .lb-img-wrap {
+        flex: 1; display: flex; align-items: center; justify-content: center;
+        width: 100%; min-height: 0;
+      }
+      .lb-img-wrap img {
+        max-width: 100%; max-height: 100%;
+        object-fit: contain; border-radius: 8px;
+        box-shadow: 0 20px 80px rgba(0,0,0,0.65);
+        display: block;
+      }
+      .lb-controls { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+      .lb-nav-btn {
+        width: 42px; height: 42px; border-radius: 50%;
+        border: 1px solid var(--border); background: var(--bg-card);
+        color: var(--text-primary); cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+        transition: background 0.2s, border-color 0.2s, color 0.2s; flex-shrink: 0;
+      }
+      .lb-nav-btn:hover { background: var(--bg-card-hover); border-color: var(--accent); color: var(--accent); }
+      .lb-nav-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+      .lb-nav-info { font-size: 0.8rem; color: var(--text-secondary); min-width: 56px; text-align: center; }
+      .lb-back-btn {
+        padding: 7px 14px; border-radius: 6px;
+        border: 1px solid var(--border); background: transparent;
+        color: var(--text-secondary); cursor: pointer;
+        font-size: 0.75rem; font-weight: 500; font-family: var(--font);
+        display: flex; align-items: center; gap: 6px;
+        transition: background 0.2s, color 0.2s, border-color 0.2s;
+      }
+      .lb-back-btn:hover { background: var(--bg-card-hover); color: var(--text-primary); border-color: var(--text-secondary); }
+
+      @media (max-width: 600px) {
+        .lb-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+        .lb-header { padding: 12px 16px; }
+        .lb-grid-view { padding: 14px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+
+      <!-- ========== SIDEBAR ========== -->
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <h1><a href="/">Wilson Sánchez</a></h1>
+          <h2>Software Developer</h2>
+          <p class="tagline">
+            Desarrollador Full-Stack y Mobile especializado en crear aplicaciones
+            eficientes y escalables, optimizando tanto el rendimiento del frontend
+            como la arquitectura de bases de datos.
+          </p>
+
+          <nav class="sidebar-nav" aria-label="Secciones">
+            <a href="#about" class="active">
+              <span class="nav-line"></span>
+              Sobre mí
+            </a>
+            <a href="#experience">
+              <span class="nav-line"></span>
+              Experiencia
+            </a>
+            <a href="#projects">
+              <span class="nav-line"></span>
+              Proyectos
+            </a>
+          </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+          <div class="social-links">
+            <!-- GitHub -->
+            <a
+              href="https://github.com/wilsonsanz"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+            >
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303
+                  3.438 9.8 8.205 11.385.6.113.82-.258.82-.577
+                  0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61
+                  C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729
+                  1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305
+                  3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93
+                  0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176
+                  0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405
+                  1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23
+                  3.285-1.23.645 1.653.24 2.873.12 3.176.765.84
+                  1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475
+                  5.92.42.36.81 1.096.81 2.22 0 1.606-.015
+                  2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092
+                  24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                />
+              </svg>
+            </a>
+
+            <!-- LinkedIn -->
+            <a
+              href="https://www.linkedin.com/in/wilson-sanchez-dev/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+            >
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853
+                  0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9
+                  1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337
+                  7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063
+                  2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225
+                  0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792
+                  24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24
+                  .774 23.2 0 22.222 0h.003z"
+                />
+              </svg>
+            </a>
+
+            <!-- Email -->
+            <a
+              href="mailto:wilsonsanz17@gmail.com"
+              aria-label="Email"
+            >
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1
+                  0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5
+                  8-5v2z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ========== MAIN CONTENT ========== -->
+      <main class="main">
+
+        <!-- ABOUT -->
+        <section id="about" aria-label="Sobre mí">
+          <div class="sticky-header">
+            <h2 class="section-label">Sobre mí</h2>
+          </div>
+          <div class="about-text">
+            <p>
+              Soy un <strong>Desarrollador Full-Stack</strong> apasionado por crear soluciones
+              tecnológicas de alto impacto, con especial enfoque en el desarrollo
+              <strong>móvil</strong> y <strong>web moderno</strong>. Mi experiencia abarca desde la
+              construcción de interfaces de usuario fluidas y eficientes hasta la
+              programación del backend, la gestión avanzada de bases de datos y la
+              auditoría de seguridad en redes.
+            </p>
+            <p>
+              Me destaco por mi enfoque analítico, mi capacidad para integrar
+              herramientas de monitoreo y mi compromiso con la entrega de software
+              <strong>robusto</strong>, <strong>optimizado</strong> y centrado en la experiencia del
+              usuario.
+            </p>
+            <p>
+              Actualmente trabajo en desarrollo integral Full Stack &amp; arquitectura de
+              software, construyendo plataformas que van desde sistemas de gestión de
+              evidencias digitales hasta soluciones de monitoreo y ciberseguridad para
+              servidores Windows. Me apasiona el detalle técnico y la elegancia de un
+              sistema bien diseñado.
+            </p>
+            <p>
+              Puedes contactarme en
+              <a href="mailto:wilsonsanz17@gmail.com">wilsonsanz17@gmail.com</a>.
+            </p>
+          </div>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section id="experience" aria-label="Experiencia">
+          <div class="sticky-header">
+            <h2 class="section-label">Experiencia</h2>
+          </div>
+          <div class="experience-list">
+
+            <div class="exp-card fade-in">
+              <div class="exp-date">AGO 2025 — PRESENTE</div>
+              <div class="exp-content">
+                <h3 class="exp-title">
+                  Desarrollo Integral Full Stack &amp; Arquitectura de Software
+                  <span class="arrow">↗</span>
+                </h3>
+                <div class="exp-company">Profesional Independiente</div>
+                <p class="exp-description">
+                  Diseño y desarrollo de aplicaciones web y móviles de alta complejidad,
+                  abarcando frontend, backend, bases de datos y seguridad. Construcción
+                  de plataformas como sistemas de gestión de evidencias digitales,
+                  monitoreo de servidores y sistemas de geolocalización para agentes
+                  municipales. Arquitectura de soluciones escalables con React, Node.js,
+                  FastAPI, Flutter y Oracle DB.
+                </p>
+                <div class="tech-tags">
+                  <span class="tech-tag">React</span>
+                  <span class="tech-tag">Node.js</span>
+                  <span class="tech-tag">FastAPI</span>
+                  <span class="tech-tag">Flutter</span>
+                  <span class="tech-tag">Python</span>
+                  <span class="tech-tag">Oracle DB</span>
+                  <span class="tech-tag">MongoDB</span>
+                  <span class="tech-tag">Docker</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="exp-card fade-in">
+              <div class="exp-date">OCT 2023 — DIC 2024</div>
+              <div class="exp-content">
+                <h3 class="exp-title">Técnico de Gestión de Emergencias</h3>
+                <div class="exp-company">Segura EP</div>
+                <p class="exp-description">
+                  Gestión y coordinación técnica de emergencias. Soporte en la
+                  implementación y mantenimiento de herramientas digitales para la
+                  respuesta ante emergencias, integración de sistemas de monitoreo
+                  y análisis de datos operativos en tiempo real.
+                </p>
+                <div class="tech-tags">
+                  <span class="tech-tag">Gestión de Emergencias</span>
+                  <span class="tech-tag">Sistemas de Monitoreo</span>
+                  <span class="tech-tag">Análisis de Datos</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="exp-card fade-in">
+              <div class="exp-date">JUN 2020 — SEP 2023</div>
+              <div class="exp-content">
+                <h3 class="exp-title">Receptor de Llamadas</h3>
+                <div class="exp-company">CSCG — ECU 911</div>
+                <p class="exp-description">
+                  Atención y gestión de llamadas de emergencia a nivel nacional.
+                  Coordinación con organismos de respuesta y registro de eventos
+                  en sistemas de despacho. Tres años de experiencia en entornos
+                  de alta presión y trabajo en equipo multidisciplinario.
+                </p>
+                <div class="tech-tags">
+                  <span class="tech-tag">Gestión de Crisis</span>
+                  <span class="tech-tag">Comunicaciones</span>
+                  <span class="tech-tag">Trabajo en Equipo</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="exp-card fade-in">
+              <div class="exp-date">FEB 2012 — JUN 2020</div>
+              <div class="exp-content">
+                <h3 class="exp-title">Consultoría &amp; Desarrollo Java</h3>
+                <div class="exp-company">Profesional Independiente</div>
+                <p class="exp-description">
+                  Desarrollo de aplicaciones empresariales con Java, consultoría
+                  tecnológica y mantenimiento de sistemas de software para clientes
+                  del sector privado. Diseño de soluciones a medida, integración de
+                  bases de datos relacionales y soporte técnico especializado.
+                </p>
+                <div class="tech-tags">
+                  <span class="tech-tag">Java</span>
+                  <span class="tech-tag">SQL</span>
+                  <span class="tech-tag">Consultoría TI</span>
+                  <span class="tech-tag">Bases de Datos</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects" aria-label="Proyectos">
+          <div class="sticky-header">
+            <h2 class="section-label">Proyectos</h2>
+          </div>
+          <div class="projects-list">
+
+            <!-- DEMS -->
+            <div class="project-card fade-in" data-gallery="dems">
+              <div class="project-image-placeholder">🗂️</div>
+              <div class="project-content">
+                <h3 class="project-title">
+                  DEMS — Digital Evidence Management System
+                  <span class="arrow">↗</span>
+                </h3>
+                <p class="project-description">
+                  Sistema web de gestión de evidencias digitales con autenticación,
+                  control de acceso por roles (Superusuario, Ver, Editar, Descargar)
+                  y módulos para la administración de usuarios, eventos, expedientes
+                  y logs de actividad. Incluye modo oscuro y monitoreo del estado de
+                  la base de datos en tiempo real.
+                </p>
+                <div class="tech-tags">
+                  <span class="tech-tag">React 19</span>
+                  <span class="tech-tag">React Router v7</span>
+                  <span class="tech-tag">Vite</span>
+                  <span class="tech-tag">Context API</span>
+                  <span class="tech-tag">CSS Modules</span>
+                  <span class="tech-tag">JavaScript</span>
+                </div>
+                <div class="gallery-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+                  Ver 6 capturas
+                </div>
+              </div>
+            </div>
+
+            <!-- SentinelWatch -->
+            <div class="project-card fade-in" data-gallery="titanshield">
+              <div class="project-image-placeholder">🛡️</div>
+              <div class="project-content">
+                <h3 class="project-title">
+                  SentinelWatch
+                  <span class="arrow">↗</span>
+                </h3>
+                <p class="project-description">
+                  Plataforma centralizada de monitoreo, observabilidad y ciberseguridad
+                  para servidores Windows. Supervisa en tiempo real métricas del sistema,
+                  procesos, conexiones de red, tráfico DNS, eventos de seguridad y logs,
+                  con un dashboard interactivo, motor de alertas y detección de anomalías.
+                </p>
+                <div class="tech-tags">
+                  <span class="tech-tag">React 18</span>
+                  <span class="tech-tag">Node.js</span>
+                  <span class="tech-tag">Express</span>
+                  <span class="tech-tag">Socket.io</span>
+                  <span class="tech-tag">MongoDB</span>
+                  <span class="tech-tag">JWT</span>
+                  <span class="tech-tag">Docker</span>
+                  <span class="tech-tag">Tailwind CSS</span>
+                </div>
+                <div class="gallery-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+                  Ver 3 capturas
+                </div>
+              </div>
+            </div>
+
+            <!-- SGGACM -->
+            <div class="project-card fade-in" data-gallery="sggacm">
+              <div class="project-image-placeholder">🗺️</div>
+              <div class="project-content">
+                <h3 class="project-title">
+                  SGGACM — Sistema de Gestión y Geolocalización
+                  <span class="arrow">↗</span>
+                </h3>
+                <p class="project-description">
+                  Sistema completo para la gestión operativa de agentes municipales:
+                  visualización en mapa interactivo, rutas geoespaciales, asignaciones,
+                  horarios, reportes en PDF/Excel y autenticación con JWT. Compuesto por
+                  app web (React + Leaflet), API REST (FastAPI + Oracle DB) y app móvil
+                  (Flutter) con geolocalización en tiempo real.
+                </p>
+                <div class="tech-tags">
+                  <span class="tech-tag">React 19</span>
+                  <span class="tech-tag">Leaflet</span>
+                  <span class="tech-tag">FastAPI</span>
+                  <span class="tech-tag">Python</span>
+                  <span class="tech-tag">Oracle DB</span>
+                  <span class="tech-tag">Flutter</span>
+                  <span class="tech-tag">SQLAlchemy</span>
+                  <span class="tech-tag">JWT</span>
+                </div>
+                <div class="gallery-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+                  Ver 5 capturas
+                </div>
+              </div>
+            </div>
+
+            <!-- Vuelve a Casa -->
+            <div class="project-card fade-in" data-gallery="vuelveacasa">
+              <div class="project-image-placeholder">🐾</div>
+              <div class="project-content">
+                <h3 class="project-title">
+                  <a href="https://play.google.com/store/apps/details?id=elmichon.control_segura&pcampaignid=web_share" target="_blank" rel="noopener noreferrer">
+                    Vuelve a Casa
+                  </a>
+                  <span class="arrow">↗</span>
+                </h3>
+                <p class="project-description">
+                  Aplicación móvil de control y rastreo GPS de mascotas disponible en
+                  Google Play. Permite ubicar mascotas en un mapa interactivo, registrar
+                  avisos de mascotas perdidas o en adopción, subir fotos, recibir
+                  notificaciones push y está disponible en español e inglés.
+                </p>
+                <div class="tech-tags">
+                  <span class="tech-tag">Flutter</span>
+                  <span class="tech-tag">Firebase Auth</span>
+                  <span class="tech-tag">Firestore</span>
+                  <span class="tech-tag">Firebase Messaging</span>
+                  <span class="tech-tag">flutter_map</span>
+                  <span class="tech-tag">Geolocator</span>
+                  <span class="tech-tag">Google Sign-In</span>
+                  <span class="tech-tag">AdMob</span>
+                  <span class="tech-tag">Imgur API</span>
+                  <span class="tech-tag">i18n</span>
+                </div>
+                <div class="gallery-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+                  Ver 5 capturas
+                </div>
+              </div>
+            </div>
+
+            <!-- GESEP -->
+            <div class="project-card fade-in" data-gallery="gesep">
+              <div class="project-image-placeholder">📡</div>
+              <div class="project-content">
+                <h3 class="project-title">
+                  GESEP — Gestión de Seguridad y Emergencias con Patrullaje
+                  <span class="arrow">↗</span>
+                </h3>
+                <p class="project-description">
+                  Aplicación web de monitoreo y operaciones de seguridad urbana.
+                  Visualiza cámaras de vigilancia georeferenciadas sobre un mapa
+                  interactivo, gestiona sectores y rutas de patrullaje, permite búsqueda
+                  de placas vehiculares y control de cámaras PTZ. Incluye capas GeoJSON
+                  editables, exportación de reportes de cobertura por sector y soporte
+                  para transmisión de video RTSP en tiempo real vía MediaMTX / go2rtc.
+                </p>
+                <div class="tech-tags">
+                  <span class="tech-tag">React 18</span>
+                  <span class="tech-tag">TypeScript</span>
+                  <span class="tech-tag">Vite</span>
+                  <span class="tech-tag">Leaflet</span>
+                  <span class="tech-tag">React-Leaflet</span>
+                  <span class="tech-tag">GeoJSON</span>
+                  <span class="tech-tag">RTSP / WebRTC</span>
+                  <span class="tech-tag">MediaMTX</span>
+                  <span class="tech-tag">XLSX</span>
+                  <span class="tech-tag">ESLint</span>
+                </div>
+                <div class="gallery-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+                  Ver 1 captura
+                </div>
+              </div>
+            </div>
+
+            <!-- Detective Board -->
+            <div class="project-card fade-in" data-gallery="pizarra">
+              <div class="project-image-placeholder">🔍</div>
+              <div class="project-content">
+                <h3 class="project-title">
+                  Detective Board
+                  <span class="arrow">↗</span>
+                </h3>
+                <p class="project-description">
+                  Pizarra de investigación digital para analizar y conectar entidades
+                  (personas, vehículos, denuncias, etc.) de forma visual e interactiva.
+                  Consulta información desde múltiples fuentes gubernamentales (SRI, CNEL,
+                  ANT, Fiscalía, ATM) mediante web scraping, visualiza conexiones entre
+                  entidades con flechas dinámicas y gestiona evidencias en un entorno
+                  tipo "muro de investigación" con drag &amp; drop y exportación a imagen.
+                </p>
+                <div class="tech-tags">
+                  <span class="tech-tag">React 19</span>
+                  <span class="tech-tag">Vite 7</span>
+                  <span class="tech-tag">Firebase</span>
+                  <span class="tech-tag">React Leaflet</span>
+                  <span class="tech-tag">react-xarrows</span>
+                  <span class="tech-tag">react-draggable</span>
+                  <span class="tech-tag">Node.js + Express</span>
+                  <span class="tech-tag">MongoDB</span>
+                  <span class="tech-tag">Puppeteer</span>
+                  <span class="tech-tag">Cheerio</span>
+                  <span class="tech-tag">Winston</span>
+                </div>
+                <div class="gallery-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+                  Ver 1 captura
+                </div>
+              </div>
+            </div>
+
+            <!-- SeguraControl -->
+            <div class="project-card fade-in" data-gallery="seguracontrol">
+              <div class="project-image-placeholder">🚗</div>
+              <div class="project-content">
+                <h3 class="project-title">
+                  SeguraControl
+                  <span class="arrow">↗</span>
+                </h3>
+                <p class="project-description">
+                  Sistema integral de gestión y control de flotas vehiculares. Permite a
+                  empresas supervisar vehículos y conductores en tiempo real mediante un
+                  panel web administrativo, una API REST y una app móvil. Incluye mapa
+                  interactivo con geofencing, control de personal, gestión de talleres,
+                  asignación de vehículos, bitácora de auditoría, reportes exportables a
+                  Excel y autenticación JWT con roles. La app móvil para conductores
+                  incorpora GPS, registro de rutas y tiempos.
+                </p>
+                <div class="tech-tags">
+                  <span class="tech-tag">React 18</span>
+                  <span class="tech-tag">React Leaflet</span>
+                  <span class="tech-tag">Google Maps API</span>
+                  <span class="tech-tag">Firebase / Firestore</span>
+                  <span class="tech-tag">Node.js + Express 5</span>
+                  <span class="tech-tag">MongoDB</span>
+                  <span class="tech-tag">OracleDB</span>
+                  <span class="tech-tag">GridFS</span>
+                  <span class="tech-tag">JWT</span>
+                  <span class="tech-tag">Flutter</span>
+                  <span class="tech-tag">flutter_map</span>
+                  <span class="tech-tag">geolocator</span>
+                </div>
+                <div class="gallery-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+                  Ver 7 capturas
+                </div>
+              </div>
+            </div>
+
+            <!-- App Multinivel -->
+            <div class="project-card fade-in" data-gallery="multinivel">
+              <div class="project-image-placeholder">📦</div>
+              <div class="project-content">
+                <h3 class="project-title">
+                  App Comercial de Ventas Multinivel
+                  <span class="arrow">↗</span>
+                </h3>
+                <p class="project-description">
+                  Aplicación móvil multiplataforma para gestionar una red de vendedores
+                  de productos de limpieza. Gestión de catálogos, clientes, pedidos con
+                  soporte offline, panel de administración con métricas, control de
+                  inventario y sistema de red multinivel con estadísticas de comisiones.
+                </p>
+                <div class="tech-tags">
+                  <span class="tech-tag">Flutter</span>
+                  <span class="tech-tag">Firebase Auth</span>
+                  <span class="tech-tag">Firestore</span>
+                  <span class="tech-tag">Hive</span>
+                  <span class="tech-tag">PDF/Printing</span>
+                  <span class="tech-tag">App Check</span>
+                </div>
+                <div class="gallery-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+                  Ver 6 capturas
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+          <p>
+           
+          </p>
+        </footer>
+
+      </main>
+    </div>
+
+    <!-- ========== LIGHTBOX ========== -->
+    <div class="lb-overlay" id="lb" role="dialog" aria-modal="true" aria-label="Galería de imágenes">
+
+      <div class="lb-header">
+        <div class="lb-header-left">
+          <span class="lb-title" id="lb-title">Galería</span>
+          <span class="lb-counter" id="lb-counter"></span>
+        </div>
+        <button class="lb-close" id="lb-close" aria-label="Cerrar galería">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="16" height="16">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Thumbnail grid -->
+      <div class="lb-grid-view" id="lb-grid-view">
+        <div class="lb-grid" id="lb-grid"></div>
+      </div>
+
+      <!-- Full viewer -->
+      <div class="lb-viewer" id="lb-viewer">
+        <div class="lb-img-wrap">
+          <img id="lb-full-img" src="" alt="" />
+        </div>
+        <div class="lb-controls">
+          <button class="lb-back-btn" id="lb-back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><path d="M15 18l-6-6 6-6"/></svg>
+            Todas las fotos
+          </button>
+          <button class="lb-nav-btn" id="lb-prev" aria-label="Anterior">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <span class="lb-nav-info" id="lb-nav-info">1 / 1</span>
+          <button class="lb-nav-btn" id="lb-next" aria-label="Siguiente">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ========== SCRIPTS ========== -->
+    <script>
+      /* ── SPOTLIGHT MOUSE EFFECT ── */
+      document.addEventListener('mousemove', (e) => {
+        document.body.style.setProperty('--mx', e.clientX + 'px');
+        document.body.style.setProperty('--my', e.clientY + 'px');
+      });
+
+      /* ── ACTIVE NAV LINK ON SCROLL ── */
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.sidebar-nav a');
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              navLinks.forEach((link) => {
+                link.classList.toggle(
+                  'active',
+                  link.getAttribute('href') === '#' + entry.target.id
+                );
+              });
+            }
+          });
+        },
+        { rootMargin: '-40% 0px -55% 0px' }
+      );
+
+      sections.forEach((section) => observer.observe(section));
+
+      /* ── SMOOTH NAV CLICK ── */
+      navLinks.forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const target = document.querySelector(link.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      /* ── FADE IN OBSERVER ── */
+      const fadeEls = document.querySelectorAll('.fade-in');
+      const fadeObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.style.animationPlayState = 'running';
+              fadeObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+
+      fadeEls.forEach((el) => {
+        el.style.animationPlayState = 'paused';
+        fadeObserver.observe(el);
+      });
+
+      /* ── GALLERY LIGHTBOX ── */
+      const galleries = {
+        dems: {
+          title: 'DEMS — Digital Evidence Management System',
+          images: [
+            'Imagenes/DEMS/Captura de pantalla 2026-05-16 193001.png',
+            'Imagenes/DEMS/Captura de pantalla 2026-05-16 193105.png',
+            'Imagenes/DEMS/Captura de pantalla 2026-05-16 193144.jpeg',
+            'Imagenes/DEMS/Captura de pantalla 2026-05-16 193216.png',
+            'Imagenes/DEMS/Captura de pantalla 2026-05-16 193240.png',
+            'Imagenes/DEMS/Captura de pantalla 2026-05-16 193307.jpeg',
+          ],
+        },
+        titanshield: {
+          title: 'SentinelWatch',
+          images: [
+            'Imagenes/Titanshield/Captura de pantalla 2026-05-16 193629.jpeg',
+            'Imagenes/Titanshield/Captura de pantalla 2026-05-16 193713.jpeg',
+            'Imagenes/Titanshield/Captura de pantalla 2026-05-16 193804.jpeg',
+          ],
+        },
+        sggacm: {
+          title: 'SGGACM — Sistema de Gestión y Geolocalización',
+          images: [
+            'Imagenes/SGGACM/app movil.jpeg',
+            'Imagenes/SGGACM/app movil2.jpeg',
+            'Imagenes/SGGACM/Captura de pantalla 2026-05-16 193948.png',
+            'Imagenes/SGGACM/Captura de pantalla 2026-05-16 194258.png',
+            'Imagenes/SGGACM/Captura de pantalla 2026-05-16 194334.png',
+          ],
+        },
+        vuelveacasa: {
+          title: 'Vuelve a Casa',
+          images: [
+            'Imagenes/Vuelve A Casa/WhatsApp Image 2026-05-16 at 19.55.12 (1).jpeg',
+            'Imagenes/Vuelve A Casa/WhatsApp Image 2026-05-16 at 19.55.12.jpeg',
+            'Imagenes/Vuelve A Casa/WhatsApp Image 2026-05-16 at 19.55.13 (1).jpeg',
+            'Imagenes/Vuelve A Casa/WhatsApp Image 2026-05-16 at 19.55.13 (2).jpeg',
+            'Imagenes/Vuelve A Casa/WhatsApp Image 2026-05-16 at 19.55.13.jpeg',
+          ],
+        },
+        gesep: {
+          title: 'GESEP — Gestión de Seguridad y Emergencias con Patrullaje',
+          images: [
+            'Imagenes/GESEP/Captura de pantalla 2026-05-16 200619.jpeg',
+          ],
+        },
+        pizarra: {
+          title: 'Detective Board',
+          images: [
+            'Imagenes/Pizarra/Captura de pantalla 2026-05-16 200835.jpeg',
+          ],
+        },
+        seguracontrol: {
+          title: 'SeguraControl',
+          images: [
+            'Imagenes/Segura control/Captura de pantalla 2026-05-16 201005.jpeg',
+            'Imagenes/Segura control/Captura de pantalla 2026-05-16 201103.jpeg',
+            'Imagenes/Segura control/Captura de pantalla 2026-05-16 201219.jpeg',
+            'Imagenes/Segura control/Captura de pantalla 2026-05-16 201359.jpeg',
+            'Imagenes/Segura control/Captura de pantalla 2026-05-16 201646.jpeg',
+            'Imagenes/Segura control/WhatsApp Image 2026-05-17 at 16.22.08 (1).jpeg',
+            'Imagenes/Segura control/WhatsApp Image 2026-05-17 at 16.22.08.jpeg',
+          ],
+        },
+        multinivel: {
+          title: 'App Comercial de Ventas Multinivel',
+          images: [
+            'Imagenes/app Comercial de Ventas Multinivel/WhatsApp Image 2026-05-17 at 16.29.06.jpeg',
+            'Imagenes/app Comercial de Ventas Multinivel/WhatsApp Image 2026-05-17 at 16.29.07 (1).jpeg',
+            'Imagenes/app Comercial de Ventas Multinivel/WhatsApp Image 2026-05-17 at 16.29.07 (2).jpeg',
+            'Imagenes/app Comercial de Ventas Multinivel/WhatsApp Image 2026-05-17 at 16.29.07 (3).jpeg',
+            'Imagenes/app Comercial de Ventas Multinivel/WhatsApp Image 2026-05-17 at 16.29.07.jpeg',
+            'Imagenes/app Comercial de Ventas Multinivel/WhatsApp Image 2026-05-17 at 16.29.08.jpeg',
+          ],
+        },
+      };
+
+      /* Encode each path segment to handle spaces & special chars */
+      function encodePath(rawPath) {
+        return rawPath.split('/').map(encodeURIComponent).join('/');
+      }
+
+      let lbImages = [];
+      let lbIndex = 0;
+
+      const lb          = document.getElementById('lb');
+      const lbTitle     = document.getElementById('lb-title');
+      const lbCounter   = document.getElementById('lb-counter');
+      const lbGrid      = document.getElementById('lb-grid');
+      const lbGridView  = document.getElementById('lb-grid-view');
+      const lbViewer    = document.getElementById('lb-viewer');
+      const lbFullImg   = document.getElementById('lb-full-img');
+      const lbNavInfo   = document.getElementById('lb-nav-info');
+      const lbPrev      = document.getElementById('lb-prev');
+      const lbNext      = document.getElementById('lb-next');
+      const lbClose     = document.getElementById('lb-close');
+      const lbBack      = document.getElementById('lb-back');
+
+      function openGallery(key) {
+        const data = galleries[key];
+        if (!data) return;
+        lbImages = data.images;
+        lbTitle.textContent = data.title;
+        lbCounter.textContent = lbImages.length + (lbImages.length === 1 ? ' imagen' : ' imágenes');
+
+        lbGrid.innerHTML = '';
+        lbImages.forEach((src, i) => {
+          const thumb = document.createElement('div');
+          thumb.className = 'lb-thumb';
+          const img = document.createElement('img');
+          img.src = encodePath(src);
+          img.alt = 'Captura ' + (i + 1);
+          img.loading = 'lazy';
+          const num = document.createElement('span');
+          num.className = 'lb-thumb-num';
+          num.textContent = (i + 1) + ' / ' + lbImages.length;
+          thumb.appendChild(img);
+          thumb.appendChild(num);
+          thumb.addEventListener('click', () => showFull(i));
+          lbGrid.appendChild(thumb);
+        });
+
+        lbGridView.style.display = '';
+        lbViewer.classList.remove('active');
+        lb.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function showFull(index) {
+        lbIndex = index;
+        lbFullImg.src = encodePath(lbImages[index]);
+        lbFullImg.alt = 'Imagen ' + (index + 1) + ' de ' + lbImages.length;
+        lbNavInfo.textContent = (index + 1) + ' / ' + lbImages.length;
+        lbPrev.disabled = index === 0;
+        lbNext.disabled = index === lbImages.length - 1;
+        lbGridView.style.display = 'none';
+        lbViewer.classList.add('active');
+      }
+
+      function closeLightbox() {
+        lb.classList.remove('open');
+        document.body.style.overflow = '';
+        setTimeout(() => {
+          lbGrid.innerHTML = '';
+          lbFullImg.src = '';
+          lbViewer.classList.remove('active');
+          lbGridView.style.display = '';
+        }, 260);
+      }
+
+      lbClose.addEventListener('click', closeLightbox);
+      lbBack.addEventListener('click', () => {
+        lbViewer.classList.remove('active');
+        lbGridView.style.display = '';
+      });
+      lbPrev.addEventListener('click', () => { if (lbIndex > 0) showFull(lbIndex - 1); });
+      lbNext.addEventListener('click', () => { if (lbIndex < lbImages.length - 1) showFull(lbIndex + 1); });
+
+      lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+
+      document.addEventListener('keydown', (e) => {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') { closeLightbox(); return; }
+        if (lbViewer.classList.contains('active')) {
+          if (e.key === 'ArrowLeft'  && lbIndex > 0)                 showFull(lbIndex - 1);
+          if (e.key === 'ArrowRight' && lbIndex < lbImages.length - 1) showFull(lbIndex + 1);
+        }
+      });
+
+      /* Open gallery when clicking a project card (ignore link clicks) */
+      document.querySelectorAll('.project-card[data-gallery]').forEach((card) => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('a')) return;
+          openGallery(card.dataset.gallery);
+        });
+      });
+    </script>
+  </body>
+</html>
